@@ -1,0 +1,35 @@
+{
+  "name": "Cloud Security & Bug Bounty Lab",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [6080, 8080, 4566],
+  "portsAttributes": {
+    "6080": {
+      "label": "Burp Suite Web GUI (noVNC)",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "Burp Suite HTTP Proxy",
+      "onAutoForward": "silent"
+    },
+    "4566": {
+      "label": "LocalStack Cloud Gateway",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-python.python",
+        "golang.go",
+        "redhat.vscode-yaml",
+        "humao.rest-client"
+      ]
+    }
+  },
+  "postCreateCommand": "nuclei -update-templates",
+  "remoteUser": "root"
+}
