@@ -1,15 +1,22 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
+umask 077
 
-TARGET="$1"
+TARGET="${1:-}"
 
-if [ -z "$TARGET" ]; then
-    echo "Usage: ./scripts/recon.sh <target-domain.com>"
+if [[ "$#" -ne 1 || -z "$TARGET" ]]; then
+    echo "Usage: ./scripts/recon.sh <target-domain.com>" >&2
     exit 1
 fi
 
+if [[ "${#TARGET}" -gt 253 || ! "$TARGET" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$ ]]; then
+    echo "Target must be a valid DNS domain name." >&2
+    exit 2
+fi
+
 OUT_DIR="results/$TARGET"
-mkdir -p "$OUT_DIR"
+mkdir -p -- "$OUT_DIR"
+chmod 700 -- "$OUT_DIR"
 
 echo "[1/4] Running Subfinder on $TARGET..."
 subfinder -d "$TARGET" -silent -all | anew "$OUT_DIR/subdomains.txt"

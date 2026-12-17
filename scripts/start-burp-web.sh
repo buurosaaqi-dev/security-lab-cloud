@@ -15,7 +15,7 @@ x11vnc -display :1 -nopw -listen localhost -forever &
 sleep 1
 
 echo "[+] Starting noVNC web proxy on port 6080..."
-websockify --web /usr/share/novnc 6080 localhost:5900 &
+websockify --web /usr/share/novnc 127.0.0.1:6080 localhost:5900 &
 sleep 1
 
 echo "[+] Launching Burp Suite Community Edition..."
